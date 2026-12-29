@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/products";
+const API_URL = "https://stylehub-backend-fg8b.onrender.com/api/products";
 
 const productContainer = document.getElementById("product-details-container");
 const breadcrumbEl = document.getElementById("product-breadcrumb");
@@ -304,7 +304,7 @@ async function fetchReviewsIfAvailable(pid) {
     const section = document.getElementById("product-reviews-section");
     if (!section) return;
     try {
-        const res = await fetch(`http://localhost:5000/api/reviews/product/${pid}`);
+        const res = await fetch(`https://stylehub-backend-fg8b.onrender.com/api/reviews/product/${pid}`);
         if (!res.ok) return;
         const data = await res.json();
         renderReviewsSection(section, pid, data.reviews || [], data.averageRating || 0);
@@ -370,7 +370,7 @@ function renderReviewsSection(section, pid, reviews, avgRating) {
             const rating = Number(document.getElementById("review-rating").value);
             const comment = document.getElementById("review-comment").value.trim();
             try {
-                const res = await fetch(`http://localhost:5000/api/reviews/product/${pid}`, {
+                const res = await fetch(`https://stylehub-backend-fg8b.onrender.com/api/reviews/product/${pid}`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",

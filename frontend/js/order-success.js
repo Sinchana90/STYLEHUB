@@ -1,5 +1,5 @@
 const ORDER_KEY = "stylehubLastOrder";
-const ORDER_API = "http://localhost:5000/api/orders";
+const ORDER_API = "https://stylehub-backend-fg8b.onrender.com/api/orders";
 
 const orderIdElement = document.getElementById("success-order-id");
 const orderDetailsContainer = document.getElementById("success-order-details");

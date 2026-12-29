@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/products";
+const API_URL = "https://stylehub-backend-fg8b.onrender.com/api/products";
 
 const productGrid = document.getElementById("shop-product-grid");
 const searchInput = document.getElementById("shop-search-input");

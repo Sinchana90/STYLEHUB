@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/orders";
+const API_URL = "https://stylehub-backend-fg8b.onrender.com/api/orders";
 
 const ordersContainer = document.getElementById("orders-container");
 const refreshBtn = document.getElementById("refresh-orders-btn");
