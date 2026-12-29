@@ -1,5 +1,5 @@
 
-const SIGNUP_API = "http://localhost:5000/api/auth/signup";
+const SIGNUP_API = `${window.STYLEHUB_API_ORIGIN}/api/auth/signup`;
 
 const signupForm = document.getElementById("signup-form");
 const signupMessage = document.getElementById("signup-message");

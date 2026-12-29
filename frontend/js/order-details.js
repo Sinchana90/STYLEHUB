@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/orders";
+const API_URL = `${window.STYLEHUB_API_ORIGIN}/api/orders`;
 const container = document.getElementById("order-details-container");
 
 const params = new URLSearchParams(window.location.search);

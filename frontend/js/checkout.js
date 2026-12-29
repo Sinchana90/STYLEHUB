@@ -1,8 +1,8 @@
 const CART_KEY = "stylehubCart";
-const API_URL = "http://localhost:5000/api/orders";
-const COUPON_API = "http://localhost:5000/api/coupons/validate";
-const AVAILABLE_COUPONS_API = "http://localhost:5000/api/coupons/available";
-const ME_API = "http://localhost:5000/api/auth/me";
+const API_URL = `${window.STYLEHUB_API_ORIGIN}/api/orders`;
+const COUPON_API = `${window.STYLEHUB_API_ORIGIN}/api/coupons/validate`;
+const AVAILABLE_COUPONS_API = `${window.STYLEHUB_API_ORIGIN}/api/coupons/available`;
+const ME_API = `${window.STYLEHUB_API_ORIGIN}/api/auth/me`;
 
 const checkoutItems = document.getElementById("checkout-items");
 const subtotalElement = document.getElementById("checkout-subtotal");

@@ -1,4 +1,4 @@
-const AUTH_API = "http://localhost:5000/api/auth";
+const AUTH_API = `${window.STYLEHUB_API_ORIGIN}/api/auth`;
 
 const authGuard = document.getElementById("account-auth-guard");
 const accountLayout = document.getElementById("account-layout");

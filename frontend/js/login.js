@@ -1,5 +1,5 @@
 
-const LOGIN_API = "http://localhost:5000/api/auth/login";
+const LOGIN_API = `${window.STYLEHUB_API_ORIGIN}/api/auth/login`;
 
 const loginForm = document.getElementById("login-form");
 const loginMessage = document.getElementById("login-message");

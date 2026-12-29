@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/admin/orders";
+const API_URL = `${window.STYLEHUB_API_ORIGIN}/api/admin/orders`;
 
 const ordersContainer = document.getElementById("orders-container");
 const totalOrdersElement = document.getElementById("total-orders");

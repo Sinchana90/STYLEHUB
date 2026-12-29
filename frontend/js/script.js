@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5000/api/products";
+const API_URL = `${window.STYLEHUB_API_ORIGIN}/api/products`;
 
 function createProductCardElement(product) {
     const card = document.createElement("div");
@@ -120,7 +120,7 @@ async function loadActiveBanners() {
     const promoSection = document.getElementById("home-promo-banners");
     if (!promoSection) return;
     try {
-        const res = await fetch("http://localhost:5000/api/banners/active");
+        const res = await fetch(`${window.STYLEHUB_API_ORIGIN}/api/banners/active`);
         if (!res.ok) return;
         const banners = await res.json();
         if (!Array.isArray(banners) || banners.length === 0) return;
