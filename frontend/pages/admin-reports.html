@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLEHUB | Sales Reports &amp; Reviews</title>
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+</head>
+<body>
+
+    <div id="admin-header-mount" data-active="reports"></div>
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+            <h2>Sales Reports &amp; Review Moderation</h2>
+            <p>Track real-time database sales metrics, best-selling products, and moderate customer reviews.</p>
+        </section>
+
+        <div class="admin-tabs">
+            <button type="button" class="admin-tab-btn active" data-tab="sales">Sales Reports</button>
+            <button type="button" class="admin-tab-btn" data-tab="reviews">Reviews Moderation</button>
+        </div>
+
+        <!-- TAB 1: SALES REPORTS -->
+        <section id="tab-sales">
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3>Filter Report Period</h3>
+                </div>
+                <form id="report-filter-form" class="admin-toolbar">
+                    <label style="font-size:13px; font-weight:700; color:#6c4b51;">From:</label>
+                    <input type="date" id="report-start-date" style="flex:0 0 auto;">
+                    <label style="font-size:13px; font-weight:700; color:#6c4b51;">To:</label>
+                    <input type="date" id="report-end-date" style="flex:0 0 auto;">
+                    <button type="submit" class="admin-btn-primary">Apply Range</button>
+                    <button type="button" id="reset-report-btn" class="admin-btn-secondary">Reset</button>
+                </form>
+            </div>
+
+            <section class="dashboard-stats">
+                <div class="dashboard-stat-card">
+                    <h3>Total Orders</h3>
+                    <p id="rep-total-orders">0</p>
+                    <span>In selected range</span>
+                </div>
+                <div class="dashboard-stat-card">
+                    <h3>Delivered Revenue</h3>
+                    <p id="rep-total-revenue">₹0</p>
+                    <span>Completed deliveries</span>
+                </div>
+                <div class="dashboard-stat-card">
+                    <h3>Pending Orders</h3>
+                    <p id="rep-pending-orders">0</p>
+                    <span>Awaiting confirmation/delivery</span>
+                </div>
+                <div class="dashboard-stat-card">
+                    <h3>Cancelled Orders</h3>
+                    <p id="rep-cancelled-orders">0</p>
+                    <span>Cancelled orders</span>
+                </div>
+            </section>
+
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3>Best-Selling Products</h3>
+                </div>
+                <div class="recent-orders-table-wrapper">
+                    <table class="recent-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Units Sold</th>
+                                <th>Gross Sales</th>
+                            </tr>
+                        </thead>
+                        <tbody id="best-sellers-tbody">
+                            <tr><td colspan="4" class="dashboard-loading">Loading sales data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3>Daily Revenue &amp; Order Trends</h3>
+                </div>
+                <div class="recent-orders-table-wrapper">
+                    <table class="recent-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Orders Placed</th>
+                                <th>Delivered Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody id="daily-trends-tbody">
+                            <tr><td colspan="3" class="dashboard-loading">Loading trend data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: REVIEWS MODERATION -->
+        <section id="tab-reviews" hidden>
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3>Customer Product Reviews</h3>
+                </div>
+                <div class="recent-orders-table-wrapper">
+                    <table class="recent-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Customer</th>
+                                <th>Rating</th>
+                                <th>Comment</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-reviews-tbody">
+                            <tr><td colspan="6" class="dashboard-loading">Loading reviews...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/admin-common.js"></script>
+    <script src="../js/admin-reports.js"></script>
+</body>
+</html>

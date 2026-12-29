@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLEHUB | Customer Management</title>
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+</head>
+<body>
+
+    <div id="admin-header-mount" data-active="customers"></div>
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+            <h2>Customer Management</h2>
+            <p>View registered customers, search accounts, and inspect their order history.</p>
+        </section>
+
+        <section class="admin-panel">
+            <div class="admin-panel-header">
+                <h3>Registered Customers</h3>
+                <span id="customers-count-badge" class="admin-badge-ok">0 customers</span>
+            </div>
+
+            <div class="admin-toolbar">
+                <input type="text" id="customer-search-input" placeholder="Search by customer name, email, or phone...">
+            </div>
+
+            <div class="recent-orders-table-wrapper">
+                <table class="recent-orders-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Orders</th>
+                            <th>Total Spent</th>
+                            <th>Joined</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-customers-tbody">
+                        <tr><td colspan="7" class="dashboard-loading">Loading customers...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="admin-panel" id="customer-detail-panel" hidden>
+            <div class="admin-panel-header">
+                <h3 id="detail-customer-name">Customer Profile</h3>
+                <button type="button" id="close-customer-detail-btn" class="admin-btn-secondary">Close</button>
+            </div>
+            <div id="customer-detail-body"></div>
+        </section>
+
+    </main>
+
+    <script src="../js/admin-common.js"></script>
+    <script src="../js/admin-customers.js"></script>
+</body>
+</html>

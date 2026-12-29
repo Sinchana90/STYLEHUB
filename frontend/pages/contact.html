@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | STYLEHUB</title>
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <link rel="stylesheet" href="../css/info-pages.css">
+</head>
+<body>
+
+    <div id="sh-header" data-active="contact"></div>
+
+    <section class="info-hero">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h1>Contact STYLEHUB</h1>
+        <p class="subtitle">Questions about sizing, orders, or styling? Our team is happy to help.</p>
+    </section>
+
+    <main class="info-container">
+        <div class="info-grid-2">
+            <div class="info-card">
+                <h2>Send Us a Message</h2>
+                <form id="contact-form" class="contact-form">
+                    <div>
+                        <label for="contact-name">Your Name *</label>
+                        <input type="text" id="contact-name" placeholder="Enter your full name" required>
+                    </div>
+                    <div>
+                        <label for="contact-email">Email Address *</label>
+                        <input type="email" id="contact-email" placeholder="you@example.com" required>
+                    </div>
+                    <div>
+                        <label for="contact-subject">Subject</label>
+                        <select id="contact-subject">
+                            <option value="Order Support">Order Support</option>
+                            <option value="Sizing & Fit">Sizing &amp; Fit</option>
+                            <option value="Returns & Refunds">Returns &amp; Refunds</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="contact-message">Message *</label>
+                        <textarea id="contact-message" rows="4" minlength="10" placeholder="How can we assist you?" required></textarea>
+                    </div>
+                    <p id="contact-feedback" style="font-size:13px; font-weight:600; min-height:18px;"></p>
+                    <button type="submit" id="contact-submit-btn" class="contact-submit-btn">Send Message</button>
+                </form>
+            </div>
+
+            <div class="info-card">
+                <h2>Customer Support</h2>
+                <p><strong>Email:</strong> support@stylehub.com</p>
+                <p><strong>Hours:</strong> Monday – Saturday, 10:00 AM – 7:00 PM IST</p>
+                <p><strong>Studio Address:</strong> STYLEHUB Fashion House, Bandra West, Mumbai 400050</p>
+                <hr style="border:none; border-top:1px solid #F1E6EB; margin:20px 0;">
+                <h2>Quick Help</h2>
+                <ul>
+                    <li><a href="my-orders.html" style="color:#7D556F;">Track your existing order</a></li>
+                    <li><a href="shipping-policy.html" style="color:#7D556F;">Shipping charges &amp; delivery timelines</a></li>
+                    <li><a href="returns-policy.html" style="color:#7D556F;">Returns &amp; refund eligibility</a></li>
+                    <li><a href="faq.html" style="color:#7D556F;">Browse Frequently Asked Questions</a></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <div id="sh-footer"></div>
+
+    <script src="../js/common.js"></script>
+    <script>
+        document.getElementById("contact-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const feedback = document.getElementById("contact-feedback");
+            const btn = document.getElementById("contact-submit-btn");
+            feedback.textContent = "";
+
+            const payload = {
+                name: document.getElementById("contact-name").value.trim(),
+                email: document.getElementById("contact-email").value.trim(),
+                subject: document.getElementById("contact-subject").value,
+                message: document.getElementById("contact-message").value.trim()
+            };
+
+            btn.disabled = true;
+            btn.textContent = "Sending...";
+
+            try {
+                const res = await fetch("http://localhost:5000/api/contact", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.message || "Unable to submit inquiry.");
+
+                feedback.textContent = data.message;
+                feedback.style.color = "#2E7D32";
+                document.getElementById("contact-form").reset();
+                window.StyleHub.showToast("Message sent to STYLEHUB!", "success");
+            } catch (err) {
+                feedback.textContent = err.message;
+                feedback.style.color = "#C0392B";
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Send Message";
+            }
+        });
+    </script>
+</body>
+</html>

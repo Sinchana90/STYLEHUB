@@ -1,0 +1,148 @@
+.info-hero {
+    background: linear-gradient(120deg, #F7E1EB 0%, #F4DCEB 55%, #E7D5EE 100%);
+    padding: 55px 8%;
+    text-align: center;
+    border-bottom: 1px solid #EFE2E8;
+}
+
+.info-hero p.eyebrow {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    color: #8A5D7A;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.info-hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 42px;
+    color: #7A506B;
+    margin-bottom: 12px;
+}
+
+.info-hero p.subtitle {
+    color: #5C4756;
+    font-size: 16px;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.info-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 50px 5% 80px;
+    min-height: 55vh;
+}
+
+.info-card {
+    background: #FFFFFF;
+    border: 1px solid #EFE2E8;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(125, 85, 111, 0.05);
+}
+
+.info-card h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #7D556F;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.info-card p,
+.info-card li {
+    color: #51414B;
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 10px;
+}
+
+.info-card ul {
+    padding-left: 20px;
+}
+
+.info-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #51414B;
+    margin-bottom: 6px;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #E5D4DD;
+    border-radius: 9px;
+    background: #FDFBFC;
+    color: #3D2E39;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #8A5D7A;
+}
+
+.contact-submit-btn {
+    align-self: flex-start;
+    background: #8A5D7A;
+    color: #FFFFFF;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.contact-submit-btn:hover {
+    background: #6B425D;
+}
+
+.faq-item {
+    border-bottom: 1px solid #F1E6EB;
+    padding: 16px 0;
+}
+
+.faq-item:last-child {
+    border-bottom: none;
+}
+
+.faq-item summary {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    color: #7D556F;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #5C4756;
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .info-hero h1 { font-size: 32px; }
+    .info-grid-2 { grid-template-columns: 1fr; }
+}

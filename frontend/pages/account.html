@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | STYLEHUB</title>
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <link rel="stylesheet" href="../css/account.css">
+</head>
+<body>
+
+    <div id="sh-header"></div>
+
+    <main class="account-page">
+        <div class="account-header-row">
+            <div>
+                <h1>My Account</h1>
+                <p>Manage your personal details, saved delivery addresses, and security.</p>
+            </div>
+            <a href="my-orders.html" class="account-secondary-btn" style="text-decoration:none;">View My Orders &rarr;</a>
+        </div>
+
+        <div id="account-auth-guard" class="account-card" hidden style="text-align:center; padding:50px 20px;">
+            <h2>Sign in to view your account</h2>
+            <p class="account-card-sub">Please login to manage your profile, saved addresses, and orders.</p>
+            <a href="login.html?redirect=account.html" class="account-primary-btn" style="text-decoration:none; display:inline-block;">Login to STYLEHUB</a>
+        </div>
+
+        <div class="account-layout" id="account-layout" hidden>
+            <aside class="account-sidebar">
+                <div class="account-user-badge">
+                    <div class="account-avatar" id="account-avatar">U</div>
+                    <div>
+                        <strong id="sidebar-user-name">Customer</strong>
+                        <small id="sidebar-user-email">email@example.com</small>
+                    </div>
+                </div>
+
+                <div class="account-nav-list">
+                    <button type="button" class="account-tab-btn active" data-tab="profile">Profile Details</button>
+                    <button type="button" class="account-tab-btn" data-tab="addresses">Saved Addresses</button>
+                    <button type="button" class="account-tab-btn" data-tab="password">Change Password</button>
+                    <a href="my-orders.html" class="account-nav-link">My Orders</a>
+                    <a href="wishlist.html" class="account-nav-link">My Wishlist</a>
+                    <a href="admin-dashboard.html" id="sidebar-admin-link" class="account-nav-link" hidden>Admin Dashboard</a>
+                    <button type="button" id="account-logout-btn" class="account-tab-btn account-logout-btn">Logout</button>
+                </div>
+            </aside>
+
+            <section class="account-content">
+                <!-- PROFILE TAB -->
+                <div class="account-card" id="tab-profile">
+                    <h2>Profile Information</h2>
+                    <p class="account-card-sub">Update your name, email address, and mobile number.</p>
+
+                    <form id="profile-form" class="account-form">
+                        <div class="account-form-row">
+                            <div class="account-field">
+                                <label for="profile-name">Full Name</label>
+                                <input type="text" id="profile-name" required>
+                            </div>
+                            <div class="account-field">
+                                <label for="profile-phone">Phone Number (10 digits)</label>
+                                <input type="tel" id="profile-phone" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number">
+                            </div>
+                        </div>
+
+                        <div class="account-field">
+                            <label for="profile-email">Email Address</label>
+                            <input type="email" id="profile-email" required>
+                        </div>
+
+                        <p id="profile-feedback" class="account-feedback"></p>
+
+                        <button type="submit" class="account-primary-btn" id="save-profile-btn">Save Profile</button>
+                    </form>
+                </div>
+
+                <!-- ADDRESSES TAB -->
+                <div class="account-card" id="tab-addresses" hidden>
+                    <h2>Saved Addresses</h2>
+                    <p class="account-card-sub">Manage your delivery addresses for faster checkout.</p>
+
+                    <div id="addresses-list" class="addresses-grid"></div>
+
+                    <h3 id="address-form-title" style="font-family:'Playfair Display', serif; color:#7D556F; margin-bottom:14px;">Add New Address</h3>
+                    <form id="address-form" class="account-form">
+                        <input type="hidden" id="editing-address-id">
+
+                        <div class="account-form-row">
+                            <div class="account-field">
+                                <label for="addr-label">Address Label</label>
+                                <select id="addr-label">
+                                    <option value="Home">Home</option>
+                                    <option value="Work">Work</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="account-field">
+                                <label for="addr-fullname">Recipient Full Name</label>
+                                <input type="text" id="addr-fullname" required>
+                            </div>
+                        </div>
+
+                        <div class="account-form-row">
+                            <div class="account-field">
+                                <label for="addr-phone">Phone Number</label>
+                                <input type="tel" id="addr-phone" maxlength="10" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="account-field">
+                                <label for="addr-pincode">PIN Code</label>
+                                <input type="text" id="addr-pincode" maxlength="6" pattern="[0-9]{6}" required>
+                            </div>
+                        </div>
+
+                        <div class="account-field">
+                            <label for="addr-street">Street / House Address</label>
+                            <textarea id="addr-street" rows="2" required></textarea>
+                        </div>
+
+                        <div class="account-form-row">
+                            <div class="account-field">
+                                <label for="addr-city">City</label>
+                                <input type="text" id="addr-city" required>
+                            </div>
+                            <div class="account-field">
+                                <label for="addr-state">State</label>
+                                <input type="text" id="addr-state" required>
+                            </div>
+                        </div>
+
+                        <div class="account-field">
+                            <label for="addr-landmark">Landmark (Optional)</label>
+                            <input type="text" id="addr-landmark">
+                        </div>
+
+                        <label class="checkbox-inline">
+                            <input type="checkbox" id="addr-default">
+                            Set as default delivery address
+                        </label>
+
+                        <p id="address-feedback" class="account-feedback"></p>
+
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button type="submit" class="account-primary-btn" id="save-address-btn">Save Address</button>
+                            <button type="button" class="account-secondary-btn" id="cancel-edit-address-btn" hidden>Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PASSWORD TAB -->
+                <div class="account-card" id="tab-password" hidden>
+                    <h2>Change Password</h2>
+                    <p class="account-card-sub">Keep your STYLEHUB account secure with a strong password.</p>
+
+                    <form id="password-form" class="account-form">
+                        <div class="account-field">
+                            <label for="current-password">Current Password</label>
+                            <input type="password" id="current-password" required>
+                        </div>
+
+                        <div class="account-form-row">
+                            <div class="account-field">
+                                <label for="new-password">New Password (min 8 chars)</label>
+                                <input type="password" id="new-password" minlength="8" required>
+                            </div>
+                            <div class="account-field">
+                                <label for="confirm-new-password">Confirm New Password</label>
+                                <input type="password" id="confirm-new-password" minlength="8" required>
+                            </div>
+                        </div>
+
+                        <p id="password-feedback" class="account-feedback"></p>
+
+                        <button type="submit" class="account-primary-btn" id="change-password-btn">Update Password</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="sh-footer"></div>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/account.js"></script>
+</body>
+</html>

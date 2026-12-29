@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLEHUB | Admin Dashboard</title>
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+</head>
+<body>
+
+    <div id="admin-header-mount" data-active="dashboard"></div>
+
+    <main class="admin-container">
+
+        <!-- WELCOME -->
+        <section class="admin-welcome">
+            <h2>Admin Dashboard</h2>
+            <p>Manage your STYLEHUB store, inventory, marketing, customers, and analytics from here.</p>
+        </section>
+
+        <!-- DASHBOARD STATISTICS -->
+        <section class="dashboard-stats">
+
+            <div class="dashboard-stat-card">
+                <h3>Total Orders</h3>
+                <p id="stat-total-orders">0</p>
+                <span>All customer orders</span>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <h3>Total Revenue</h3>
+                <p id="stat-total-revenue">₹0</p>
+                <span>From delivered orders</span>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <h3>Pending Orders</h3>
+                <p id="stat-pending-orders">0</p>
+                <span>Awaiting fulfillment</span>
+            </div>
+
+            <div class="dashboard-stat-card">
+                <h3>Delivered Orders</h3>
+                <p id="stat-delivered-orders">0</p>
+                <span>Successfully delivered</span>
+            </div>
+
+        </section>
+
+        <!-- ADMIN MENU -->
+        <section class="admin-menu">
+
+            <a href="admin-orders.html" class="admin-card">
+                <h3>Orders</h3>
+                <p>View and manage customer orders, payments, and delivery status.</p>
+                <span class="admin-card-link">Manage Orders →</span>
+            </a>
+
+            <a href="admin-products.html" class="admin-card">
+                <h3>Products &amp; Inventory</h3>
+                <p>Add, edit, delete products, manage size stock levels, and categories.</p>
+                <span class="admin-card-link">Manage Catalog →</span>
+            </a>
+
+            <a href="admin-marketing.html" class="admin-card">
+                <h3>Coupons &amp; Banners</h3>
+                <p>Create discount codes, expiry rules, and homepage promotional banners.</p>
+                <span class="admin-card-link">Manage Offers →</span>
+            </a>
+
+            <a href="admin-customers.html" class="admin-card">
+                <h3>Customers</h3>
+                <p>Browse registered customers, search accounts, and inspect order history.</p>
+                <span class="admin-card-link">View Customers →</span>
+            </a>
+
+            <a href="admin-reports.html" class="admin-card">
+                <h3>Sales Reports &amp; Reviews</h3>
+                <p>Analyze revenue trends, top-selling products, and moderate reviews.</p>
+                <span class="admin-card-link">Open Analytics →</span>
+            </a>
+
+            <a href="index.html" class="admin-card">
+                <h3>Customer Storefront</h3>
+                <p>Preview the live customer-facing STYLEHUB shopping experience.</p>
+                <span class="admin-card-link">Open Storefront →</span>
+            </a>
+
+        </section>
+
+        <!-- RECENT ORDERS -->
+        <section class="recent-orders-section">
+
+            <div class="recent-orders-header">
+                <div>
+                    <h2>Recent Orders</h2>
+                    <p>Latest orders placed in your store.</p>
+                </div>
+
+                <a href="admin-orders.html" class="view-all-orders">
+                    View All Orders →
+                </a>
+            </div>
+
+            <div id="recent-orders-container">
+                <p class="dashboard-loading">Loading recent orders...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../js/admin-common.js"></script>
+    <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

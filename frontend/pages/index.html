@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLEHUB | Trendy Fashion &amp; Apparel</title>
+    <link rel="stylesheet" href="../css/style.css?v=2">
+</head>
+<body>
+
+    <!-- Top Utility Bar -->
+    <div class="top-bar">
+        <div class="announcement">
+            <span>Free Shipping on Orders Above ₹2,000 &nbsp;|&nbsp; Shop the Latest Trends!</span>
+        </div>
+        <div class="top-socials">
+            <a href="about.html" aria-label="About STYLEHUB" title="About STYLEHUB">About</a>
+            <a href="faq.html" aria-label="Help and FAQ" title="Help &amp; FAQ">Help</a>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <svg width="34" height="24" viewBox="0 0 36 24" fill="none" stroke="#8c5a74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6a3 3 0 1 0-3-3"/>
+                    <path d="M18 6v2l14 10a2 2 0 0 1-1.2 3.5H5.2A2 2 0 0 1 4 18L18 8z"/>
+                </svg>
+                <span>STYLEHUB</span>
+            </a>
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="active">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="shop.html?collection=Men">Men</a>
+            <a href="shop.html?collection=Women">Women</a>
+            <a href="#collections">Collections</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-icons">
+            <button type="button" class="nav-search-toggle" title="Search" aria-label="Search products">🔍</button>
+
+            <a href="wishlist.html" title="Wishlist" aria-label="Wishlist" class="nav-icon-link">
+                ♡
+                <span class="wishlist-badge" style="display:none;">0</span>
+            </a>
+
+            <a href="cart.html" title="Shopping Cart" aria-label="Shopping Cart" class="cart-icon nav-icon-link">
+                🛒
+                <span class="cart-badge" style="display:none;">0</span>
+            </a>
+
+            <div class="auth-links">
+                <a href="login.html" class="nav-login">Login</a>
+                <a href="signup.html" class="nav-signup">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="sh-search-bar" id="sh-search-bar" hidden>
+        <form id="sh-global-search-form" class="sh-search-form">
+            <input type="text" id="sh-global-search-input" placeholder="Search shirts, dresses, jackets..." aria-label="Search products">
+            <button type="submit">Search</button>
+            <button type="button" class="sh-search-close" aria-label="Close search">✕</button>
+        </form>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero" id="hero-banner">
+        <div class="hero-content">
+            <h1 id="hero-heading">Step into Style <span class="script-accent">with STYLEHUB</span></h1>
+            <p id="hero-description">Trendy Fashion. Better You.</p>
+            <a href="shop.html" id="hero-cta" class="shop-now">Shop Now &rarr;</a>
+        </div>
+    </section>
+
+    <!-- Dynamic Promotional Banners (loaded from backend when active) -->
+    <section id="home-promo-banners" class="home-promo-banners" hidden></section>
+
+    <!-- Side-by-Side Collections Wrapper -->
+    <div class="category-grid">
+        <!-- Men's Collection -->
+        <section class="products" id="men">
+            <div class="section-header">
+                <h2>Men's Collection</h2>
+                <a href="shop.html?collection=Men" class="view-all">View All &rarr;</a>
+            </div>
+            <div class="product-container" id="men-products">
+                <p style="grid-column: 1/-1; text-align:center; color:#887783; padding:24px;">Loading Men's collection...</p>
+            </div>
+        </section>
+
+        <!-- Women's Collection -->
+        <section class="products" id="women">
+            <div class="section-header">
+                <h2>Women's Collection</h2>
+                <a href="shop.html?collection=Women" class="view-all">View All &rarr;</a>
+            </div>
+            <div class="product-container" id="women-products">
+                <p style="grid-column: 1/-1; text-align:center; color:#887783; padding:24px;">Loading Women's collection...</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Featured & New Arrivals -->
+    <section class="products" id="new-arrivals" style="margin: 0 5% 32px;">
+        <div class="section-header">
+            <h2>Featured &amp; New Arrivals</h2>
+            <a href="shop.html?sort=newest" class="view-all">Shop All &rarr;</a>
+        </div>
+        <div class="product-container product-container-4" id="featured-products">
+            <p style="grid-column: 1/-1; text-align:center; color:#887783; padding:24px;">Loading featured pieces...</p>
+        </div>
+    </section>
+
+    <!-- Explore Our Collections -->
+    <section class="collections" id="collections">
+        <div class="collections-banner">
+            <h2>Explore Our Collections</h2>
+        </div>
+        <div class="collection-container">
+            <div class="collection-card summer">
+                <img src="https://i.pinimg.com/1200x/63/5d/f7/635df76c41b4f35c7050dd2dfe58a85e.jpg" alt="Summer Collection">
+                <div class="collection-info">
+                    <h3>Summer Collection</h3>
+                    <p>Light and breezy outfits.</p>
+                    <button type="button" onclick="window.location.href='shop.html?tag=Summer'">Explore &rarr;</button>
+                </div>
+            </div>
+
+            <div class="collection-card party">
+                <img src="https://i.pinimg.com/736x/6b/bb/1f/6bbb1ff351c018178cb33cea2eb4f90c.jpg" alt="Party Wear">
+                <div class="collection-info">
+                    <h3>Party Wear</h3>
+                    <p>Elegant outfits for special occasions.</p>
+                    <button type="button" onclick="window.location.href='shop.html?tag=Party'">Explore &rarr;</button>
+                </div>
+            </div>
+
+            <div class="collection-card casual">
+                <img src="https://i.pinimg.com/736x/7e/83/4c/7e834c6ae751f9304166a3fc7c428b8f.jpg" alt="Casual Wear">
+                <div class="collection-info">
+                    <h3>Casual Wear</h3>
+                    <p>Everyday fashion essentials.</p>
+                    <button type="button" onclick="window.location.href='shop.html?tag=Casual'">Explore &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div id="sh-footer"></div>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLEHUB | Manage Orders</title>
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+    <link rel="stylesheet" href="../css/admin-orders.css">
+</head>
+<body>
+
+    <div id="admin-header-mount" data-active="orders"></div>
+
+    <main class="orders-container">
+
+        <section class="orders-heading">
+            <h2>Manage Orders</h2>
+            <p>View customer orders and manage order fulfillment.</p>
+        </section>
+
+        <!-- Order Summary -->
+        <section class="orders-summary">
+            <div class="summary-card">
+                <h3>Total Orders</h3>
+                <p id="total-orders">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Pending Orders</h3>
+                <p id="pending-orders">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Delivered Orders</h3>
+                <p id="delivered-orders">0</p>
+            </div>
+        </section>
+
+        <!-- Search and Filter -->
+        <section class="orders-list-section">
+
+            <div class="orders-list-header">
+                <h3>All Orders</h3>
+            </div>
+
+            <div class="orders-search-filter">
+
+                <!-- Search Orders -->
+                <div class="order-search-box">
+                    <input
+                        type="text"
+                        id="order-search"
+                        placeholder="Search by customer name or order ID..."
+                        autocomplete="off"
+                    >
+                    <span class="search-icon">⌕</span>
+                </div>
+
+                <!-- Filter by Order Status -->
+                <div class="order-filter-box">
+                    <label for="order-status-filter">Filter by status</label>
+                    <select id="order-status-filter">
+                        <option value="all">All Orders</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Orders -->
+            <div id="orders-container">
+                <p class="orders-loading">Orders will appear here.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../js/admin-common.js"></script>
+    <script src="../js/admin-orders.js"></script>
+</body>
+</html>

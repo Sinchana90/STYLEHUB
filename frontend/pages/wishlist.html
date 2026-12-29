@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | STYLEHUB</title>
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <link rel="stylesheet" href="../css/shop.css">
+    <style>
+        .wishlist-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 45px 5% 75px;
+            min-height: 65vh;
+        }
+        .wishlist-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 32px;
+        }
+        .wishlist-heading h1 {
+            font-family: 'Playfair Display', serif;
+            color: #7D556F;
+            font-size: 38px;
+            font-weight: 600;
+        }
+        .wishlist-heading p {
+            color: #776572;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+        .wishlist-card {
+            background: #FFFFFF;
+            border: 1px solid #EFE2E8;
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .wishlist-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(125, 85, 111, 0.12);
+        }
+        .wishlist-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            background: #FCF9FA;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+        .wishlist-card h3 {
+            font-size: 15px;
+            color: #3D2E39;
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+        .wishlist-card small {
+            color: #887783;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        .wishlist-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: #7D556F;
+            margin-bottom: 14px;
+        }
+        .wishlist-actions {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .wish-move-btn {
+            background: #8A5D7A;
+            color: #FFFFFF;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .wish-move-btn:hover {
+            background: #6B425D;
+        }
+        .wish-remove-btn {
+            background: transparent;
+            color: #8A5D7A;
+            border: 1px solid #DFC7D5;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .wish-remove-btn:hover {
+            background: #F4DCE6;
+        }
+        @media (max-width: 1000px) {
+            .wishlist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 500px) {
+            .wishlist-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sh-header"></div>
+
+    <main class="wishlist-page">
+        <div class="wishlist-heading">
+            <div>
+                <h1>My Wishlist</h1>
+                <p id="wishlist-count-text">Pieces you love, saved in one place.</p>
+            </div>
+            <a href="shop.html" class="continue-link">Continue Shopping &rarr;</a>
+        </div>
+
+        <div id="wishlist-container">
+            <p class="shop-loading">Loading your wishlist...</p>
+        </div>
+    </main>
+
+    <div id="sh-footer"></div>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/wishlist.js"></script>
+</body>
+</html>

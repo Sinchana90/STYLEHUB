@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | STYLEHUB</title>
+    <link rel="stylesheet" href="../css/style.css?v=2">
+    <link rel="stylesheet" href="../css/shop.css">
+</head>
+<body>
+
+    <div id="sh-header" data-active="shop"></div>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="shop-hero">
+        <div class="shop-hero-content">
+            <p class="shop-hero-subtitle" id="shop-hero-subtitle">THE STYLEHUB COLLECTION</p>
+            <h1 id="shop-hero-title">Discover Your<br>Style</h1>
+            <p id="shop-hero-desc">
+                Explore the latest trends and find pieces that make every moment special.
+            </p>
+            <a href="#products" class="shop-hero-button">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- ================= SHOP BY CATEGORY ================= -->
+    <section class="shop-categories">
+        <h2>Shop By Category</h2>
+        <div class="category-list" id="shop-category-pills">
+            <button type="button" class="category-item active" data-category="">All</button>
+            <button type="button" class="category-item" data-category="Dresses">Dresses</button>
+            <button type="button" class="category-item" data-category="T-Shirts">T-Shirts</button>
+            <button type="button" class="category-item" data-category="Shirts">Shirts</button>
+            <button type="button" class="category-item" data-category="Jackets">Jackets</button>
+            <button type="button" class="category-item" data-category="Trousers">Trousers</button>
+            <button type="button" class="category-item" data-category="Gowns">Gowns</button>
+            <button type="button" class="category-item" data-category="Accessories">Accessories</button>
+        </div>
+    </section>
+
+    <!-- ================= PRODUCTS SECTION ================= -->
+    <section class="shop-products-section" id="products">
+
+        <div class="shop-products-heading">
+            <div>
+                <h2>Explore Our Collection</h2>
+                <p id="shop-results-count">Find your perfect look.</p>
+            </div>
+
+            <div class="shop-toolbar-controls">
+                <div class="shop-search">
+                    <input
+                        type="text"
+                        id="shop-search-input"
+                        placeholder="Search products, categories..."
+                        aria-label="Search products"
+                    >
+                    <button type="button" id="clear-search-btn" class="clear-search-btn" title="Clear search" hidden>✕</button>
+                    <span>⌕</span>
+                </div>
+
+                <div class="shop-sort">
+                    <label for="sort-products">Sort by:</label>
+                    <select id="sort-products">
+                        <option value="default">Recommended</option>
+                        <option value="newest">Newest Arrivals</option>
+                        <option value="low-high">Price: Low to High</option>
+                        <option value="high-low">Price: High to Low</option>
+                        <option value="name-asc">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="shop-layout">
+
+            <!-- ================= FILTER SIDEBAR ================= -->
+            <aside class="shop-filters">
+                <div class="filters-header-row">
+                    <h3>Filters</h3>
+                    <button type="button" id="clear-all-filters-btn" class="clear-filters-link">Reset All</button>
+                </div>
+
+                <!-- COLLECTION FILTER -->
+                <div class="filter-group">
+                    <h4>Collection</h4>
+                    <label><input type="checkbox" class="collection-filter" value="Men"> Men</label>
+                    <label><input type="checkbox" class="collection-filter" value="Women"> Women</label>
+                </div>
+
+                <!-- STYLE TAG FILTER -->
+                <div class="filter-group">
+                    <h4>Occasion / Style</h4>
+                    <label><input type="checkbox" class="tag-filter" value="Summer"> Summer</label>
+                    <label><input type="checkbox" class="tag-filter" value="Party"> Party Wear</label>
+                    <label><input type="checkbox" class="tag-filter" value="Casual"> Casual Wear</label>
+                    <label><input type="checkbox" class="tag-filter" value="Formal"> Formal</label>
+                </div>
+
+                <!-- CATEGORY FILTER -->
+                <div class="filter-group" id="category-filter-group">
+                    <h4>Category</h4>
+                    <label><input type="checkbox" class="category-filter" value="Dresses"> Dresses</label>
+                    <label><input type="checkbox" class="category-filter" value="T-Shirts"> T-Shirts</label>
+                    <label><input type="checkbox" class="category-filter" value="Shirts"> Shirts</label>
+                    <label><input type="checkbox" class="category-filter" value="Jackets"> Jackets</label>
+                    <label><input type="checkbox" class="category-filter" value="Trousers"> Trousers</label>
+                    <label><input type="checkbox" class="category-filter" value="Gowns"> Gowns</label>
+                    <label><input type="checkbox" class="category-filter" value="Accessories"> Accessories</label>
+                </div>
+
+                <!-- PRICE FILTER -->
+                <div class="filter-group">
+                    <h4>Price</h4>
+                    <label><input type="checkbox" class="price-filter" value="under-1000"> Under ₹1,000</label>
+                    <label><input type="checkbox" class="price-filter" value="1000-3000"> ₹1,000 - ₹3,000</label>
+                    <label><input type="checkbox" class="price-filter" value="above-3000"> Above ₹3,000</label>
+                </div>
+            </aside>
+
+            <!-- ================= PRODUCT GRID ================= -->
+            <div class="shop-product-grid" id="shop-product-grid">
+                <p class="shop-loading">Loading collection...</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div id="sh-footer"></div>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+
+/* ORDER SUCCESS PAGE */
+
+.order-success-page {
+    min-height: 75vh;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: #FDF9F7;
+}
+
+.success-header {
+    background-color: #FFFFFF;
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #EFE2E9;
+}
+
+.success-header .logo a {
+    text-decoration: none;
+    color: #3D2E39;
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.secure-text {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #8A5D7A;
+    font-weight: 700;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 720px;
+    padding: 45px;
+    background-color: #FFFFFF;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(61, 46, 57, 0.07);
+    text-align: center;
+}
+
+.success-icon {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background-color: #E8F3E9;
+    color: #438354;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 38px;
+    font-weight: 700;
+}
+
+.success-card h1 {
+    font-family: "Playfair Display", serif;
+    color: #3D2E39;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.success-message {
+    color: #81747D;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.order-id-box {
+    padding: 18px;
+    background-color: #F8F1F5;
+    border-radius: 10px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.order-id-box span {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #8A5D7A;
+    font-weight: 700;
+}
+
+.order-id-box strong {
+    font-size: 15px;
+    color: #3D2E39;
+    word-break: break-all;
+}
+
+#success-order-details {
+    text-align: left;
+}
+
+.success-detail-section {
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #EFE8ED;
+}
+
+.success-detail-section h3 {
+    color: #3D2E39;
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.success-detail-section p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #81747D;
+}
+
+.success-product {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #F2EDF1;
+}
+
+.success-product img {
+    width: 70px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #F8F1F5;
+}
+
+.success-product-info {
+    flex: 1;
+}
+
+.success-product-info h4 {
+    font-size: 14px;
+    color: #3D2E39;
+    margin-bottom: 6px;
+}
+
+.success-product-info p {
+    font-size: 12px;
+    color: #81747D;
+    line-height: 1.6;
+}
+
+.success-product-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: #3D2E39;
+}
+
+.success-total-box {
+    background-color: #FDF9F7;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 18px;
+}
+
+.success-total-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 8px 0;
+    font-size: 14px;
+    color: #81747D;
+}
+
+.success-total-row.final-total {
+    border-top: 1px solid #E8DDE5;
+    margin-top: 8px;
+    padding-top: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #3D2E39;
+}
+
+.success-actions {
+    margin-top: 30px;
+}
+
+.continue-shopping-btn {
+    display: inline-block;
+    padding: 15px 32px;
+    background-color: #8A5D7A;
+    color: #FFFFFF;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.continue-shopping-btn:hover {
+    background-color: #6B425D;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .order-success-page {
+        padding: 35px 15px;
+    }
+
+    .success-card {
+        padding: 25px 18px;
+    }
+
+    .success-card h1 {
+        font-size: 25px;
+    }
+
+    .success-header {
+        padding: 18px 5%;
+    }
+
+    .success-header .logo a {
+        font-size: 21px;
+    }
+
+    .secure-text {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .success-product {
+        gap: 10px;
+    }
+
+    .success-product img {
+        width: 58px;
+        height: 72px;
+    }
+
+    .success-product-price {
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLEHUB | Coupons &amp; Banners</title>
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+</head>
+<body>
+
+    <div id="admin-header-mount" data-active="marketing"></div>
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+            <h2>Coupons, Offers &amp; Banners</h2>
+            <p>Create checkout discount codes and manage promotional banners displayed on the homepage.</p>
+        </section>
+
+        <div class="admin-tabs">
+            <button type="button" class="admin-tab-btn active" data-tab="coupons">Coupons &amp; Offers</button>
+            <button type="button" class="admin-tab-btn" data-tab="banners">Homepage Banners</button>
+        </div>
+
+        <!-- TAB 1: COUPONS -->
+        <section id="tab-coupons">
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3 id="coupon-form-heading">Create Coupon Code</h3>
+                    <button type="button" id="cancel-edit-coupon-btn" class="admin-btn-secondary" hidden>Cancel Edit</button>
+                </div>
+
+                <form id="admin-coupon-form" class="admin-form-grid">
+                    <input type="hidden" id="coupon-id">
+
+                    <div class="admin-form-group">
+                        <label for="coupon-code">Coupon Code *</label>
+                        <input type="text" id="coupon-code" placeholder="e.g. STYLE10" style="text-transform:uppercase;" required>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="coupon-type">Discount Type *</label>
+                        <select id="coupon-type">
+                            <option value="percentage">Percentage (%)</option>
+                            <option value="fixed">Fixed Amount (₹)</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="coupon-value">Discount Value *</label>
+                        <input type="number" id="coupon-value" min="1" placeholder="e.g. 10 or 250" required>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="coupon-min-order">Minimum Order Value (₹)</label>
+                        <input type="number" id="coupon-min-order" min="0" value="0">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="coupon-max-discount">Max Discount Cap (₹, optional)</label>
+                        <input type="number" id="coupon-max-discount" min="0" placeholder="Leave blank for no cap">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="coupon-expiry">Expiry Date *</label>
+                        <input type="date" id="coupon-expiry" required>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="coupon-limit">Usage Limit (optional)</label>
+                        <input type="number" id="coupon-limit" min="1" placeholder="Leave blank for unlimited">
+                    </div>
+
+                    <div class="admin-form-group" style="justify-content:center;">
+                        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-top:20px;">
+                            <input type="checkbox" id="coupon-active" checked style="width:auto;"> Coupon is Active
+                        </label>
+                    </div>
+
+                    <div class="admin-form-group full">
+                        <label for="coupon-desc">Description (Optional)</label>
+                        <input type="text" id="coupon-desc" placeholder="e.g. 10% off on orders above ₹1,500">
+                    </div>
+
+                    <div class="admin-form-group full">
+                        <button type="submit" id="save-coupon-btn" class="admin-btn-primary" style="align-self:flex-start;">Save Coupon</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3>All Coupons</h3>
+                </div>
+                <div class="recent-orders-table-wrapper">
+                    <table class="recent-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Discount</th>
+                                <th>Min Order</th>
+                                <th>Expiry</th>
+                                <th>Usage</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-coupons-tbody">
+                            <tr><td colspan="7" class="dashboard-loading">Loading coupons...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: BANNERS -->
+        <section id="tab-banners" hidden>
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3 id="banner-form-heading">Add Promotional Banner</h3>
+                    <button type="button" id="cancel-edit-banner-btn" class="admin-btn-secondary" hidden>Cancel Edit</button>
+                </div>
+
+                <form id="admin-banner-form" class="admin-form-grid">
+                    <input type="hidden" id="banner-id">
+
+                    <div class="admin-form-group">
+                        <label for="banner-heading">Heading *</label>
+                        <input type="text" id="banner-heading" placeholder="e.g. Monsoon Pastel Edit" required>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="banner-placement">Placement</label>
+                        <select id="banner-placement">
+                            <option value="promo">Promotional Section Card</option>
+                            <option value="hero">Replace Homepage Hero Copy</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="banner-btn-text">Button Text</label>
+                        <input type="text" id="banner-btn-text" value="Shop Now">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="banner-btn-link">Button Destination</label>
+                        <input type="text" id="banner-btn-link" value="shop.html" placeholder="e.g. shop.html?collection=Women">
+                    </div>
+
+                    <div class="admin-form-group full">
+                        <label for="banner-image">Image URL</label>
+                        <input type="url" id="banner-image" placeholder="https://...">
+                    </div>
+
+                    <div class="admin-form-group full">
+                        <label for="banner-desc">Description</label>
+                        <textarea id="banner-desc" rows="2" placeholder="Banner subtitle or offer details"></textarea>
+                    </div>
+
+                    <div class="admin-form-group full">
+                        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                            <input type="checkbox" id="banner-active" checked style="width:auto;"> Active on Homepage
+                        </label>
+                    </div>
+
+                    <div class="admin-form-group full">
+                        <button type="submit" id="save-banner-btn" class="admin-btn-primary" style="align-self:flex-start;">Save Banner</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3>All Banners</h3>
+                </div>
+                <div class="recent-orders-table-wrapper">
+                    <table class="recent-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Banner</th>
+                                <th>Placement</th>
+                                <th>Destination</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-banners-tbody">
+                            <tr><td colspan="5" class="dashboard-loading">Loading banners...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/admin-common.js"></script>
+    <script src="../js/admin-marketing.js"></script>
+</body>
+</html>

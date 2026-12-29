@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLEHUB | Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <!-- LEFT SIDE -->
+        <div class="login-left">
+
+            <a href="index.html" class="login-logo">
+                <span class="hanger">♧</span>
+                <span>STYLEHUB</span>
+            </a>
+
+            <div class="login-heading">
+                <h1>Welcome back!</h1>
+                <p>Please enter your details to sign in.</p>
+            </div>
+
+            <form id="login-form" class="login-form">
+
+                <label for="login-email">Email address</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="login-password">Password</label>
+                <input
+                    type="password"
+                    id="login-password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <div class="login-options">
+                    <label class="remember">
+                        <input type="checkbox" id="remember-me">
+                        <span>Remember me</span>
+                    </label>
+
+                    <button type="button" id="forgot-password-link" class="forgot-link-btn">Forgot password?</button>
+                </div>
+
+                <p id="login-message" class="auth-message"></p>
+
+                <button type="submit" id="login-btn" class="login-btn">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="signup-link">
+                <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="login-right">
+            <img src="../assets/images/login1.jpg" alt="STYLEHUB fashion">
+        </div>
+
+    </div>
+
+    <script src="../js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLEHUB | Products, Inventory &amp; Categories</title>
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+</head>
+<body>
+
+    <div id="admin-header-mount" data-active="products"></div>
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+            <h2>Catalog, Inventory &amp; Categories</h2>
+            <p>Manage products, stock quantities by size, availability, and store categories.</p>
+        </section>
+
+        <div class="admin-tabs">
+            <button type="button" class="admin-tab-btn active" data-tab="products">Products (CRUD)</button>
+            <button type="button" class="admin-tab-btn" data-tab="inventory">Inventory &amp; Stock</button>
+            <button type="button" class="admin-tab-btn" data-tab="categories">Categories &amp; Collections</button>
+        </div>
+
+        <!-- TAB 1: PRODUCTS -->
+        <section id="tab-products">
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3 id="product-form-heading">Add New Product</h3>
+                    <button type="button" id="cancel-edit-product-btn" class="admin-btn-secondary" hidden>Cancel Edit</button>
+                </div>
+
+                <form id="admin-product-form" class="admin-form-grid">
+                    <input type="hidden" id="prod-id">
+
+                    <div class="admin-form-group">
+                        <label for="prod-name">Product Name *</label>
+                        <input type="text" id="prod-name" placeholder="e.g. Linen Wrap Dress" required>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="prod-price">Price (₹) *</label>
+                        <input type="number" id="prod-price" min="0" step="1" placeholder="e.g. 1999" required>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="prod-collection">Collection *</label>
+                        <select id="prod-collection" required>
+                            <option value="Women">Women</option>
+                            <option value="Men">Men</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="prod-category">Category *</label>
+                        <select id="prod-category" required></select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="prod-image">Primary Image URL</label>
+                        <input type="url" id="prod-image" placeholder="https://...">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="prod-style-tag">Occasion / Style Tag</label>
+                        <select id="prod-style-tag">
+                            <option value="Casual">Casual</option>
+                            <option value="Summer">Summer</option>
+                            <option value="Party">Party</option>
+                            <option value="Formal">Formal</option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="prod-sizes">Available Sizes (comma-separated)</label>
+                        <input type="text" id="prod-sizes" value="XS, S, M, L, XL, XXL">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label for="prod-stock">Total Stock Quantity *</label>
+                        <input type="number" id="prod-stock" min="0" value="25" required>
+                    </div>
+
+                    <div class="admin-form-group full">
+                        <label for="prod-description">Description</label>
+                        <textarea id="prod-description" rows="2" placeholder="Describe fabric, fit, and styling..."></textarea>
+                    </div>
+
+                    <div class="admin-form-group full" style="flex-direction:row; flex-wrap:wrap; gap:20px; align-items:center;">
+                        <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+                            <input type="checkbox" id="prod-available" checked style="width:auto;"> Available on Storefront
+                        </label>
+                        <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+                            <input type="checkbox" id="prod-featured" style="width:auto;"> Featured Product
+                        </label>
+                        <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+                            <input type="checkbox" id="prod-new-arrival" checked style="width:auto;"> New Arrival
+                        </label>
+                        <label style="display:flex; align-items:center; gap:7px; cursor:pointer;">
+                            <input type="checkbox" id="prod-best-seller" style="width:auto;"> Best Seller
+                        </label>
+                    </div>
+
+                    <div class="admin-form-group full" style="flex-direction:row; gap:12px;">
+                        <button type="submit" id="save-product-btn" class="admin-btn-primary">Add Product</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3>All Products</h3>
+                </div>
+
+                <div class="admin-toolbar">
+                    <input type="text" id="prod-search" placeholder="Search products by name or category...">
+                    <select id="prod-filter-collection">
+                        <option value="all">All Collections</option>
+                        <option value="Men">Men</option>
+                        <option value="Women">Women</option>
+                    </select>
+                    <select id="prod-filter-category">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+
+                <div class="recent-orders-table-wrapper">
+                    <table class="recent-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Collection</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-tbody">
+                            <tr><td colspan="7" class="dashboard-loading">Loading products...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: INVENTORY -->
+        <section id="tab-inventory" hidden>
+            <div class="dashboard-stats" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="dashboard-stat-card">
+                    <h3>Total SKUs</h3>
+                    <p id="inv-total-skus">0</p>
+                    <span>Active &amp; hidden items</span>
+                </div>
+                <div class="dashboard-stat-card">
+                    <h3>Low Stock Alerts</h3>
+                    <p id="inv-low-stock">0</p>
+                    <span>At or below threshold</span>
+                </div>
+                <div class="dashboard-stat-card">
+                    <h3>Out of Stock</h3>
+                    <p id="inv-out-stock">0</p>
+                    <span>Needs restock</span>
+                </div>
+            </div>
+
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3>Inventory Control</h3>
+                </div>
+                <div class="admin-toolbar">
+                    <select id="inv-filter-status">
+                        <option value="all">All Stock Levels</option>
+                        <option value="low">Low Stock Only</option>
+                        <option value="out">Out of Stock Only</option>
+                    </select>
+                </div>
+                <div class="recent-orders-table-wrapper">
+                    <table class="recent-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Total Stock</th>
+                                <th>Size Stock (e.g. S:5, M:10)</th>
+                                <th>Low Threshold</th>
+                                <th>Available</th>
+                                <th>Save</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-inventory-tbody">
+                            <tr><td colspan="6" class="dashboard-loading">Loading inventory...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: CATEGORIES & COLLECTIONS -->
+        <section id="tab-categories" hidden>
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3 id="cat-form-heading">Add Category</h3>
+                    <button type="button" id="cancel-edit-cat-btn" class="admin-btn-secondary" hidden>Cancel Edit</button>
+                </div>
+                <form id="admin-category-form" class="admin-form-grid">
+                    <input type="hidden" id="cat-id">
+                    <div class="admin-form-group">
+                        <label for="cat-name">Category Name *</label>
+                        <input type="text" id="cat-name" placeholder="e.g. Blazers" required>
+                    </div>
+                    <div class="admin-form-group">
+                        <label for="cat-collection">Collection Scope</label>
+                        <select id="cat-collection">
+                            <option value="All">All (Men &amp; Women)</option>
+                            <option value="Men">Men</option>
+                            <option value="Women">Women</option>
+                        </select>
+                    </div>
+                    <div class="admin-form-group full">
+                        <label for="cat-desc">Description (Optional)</label>
+                        <input type="text" id="cat-desc" placeholder="Short description for this category">
+                    </div>
+                    <div class="admin-form-group full">
+                        <button type="submit" id="save-cat-btn" class="admin-btn-primary" style="align-self:flex-start;">Save Category</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3>Managed Categories &amp; Collections</h3>
+                </div>
+                <div class="recent-orders-table-wrapper">
+                    <table class="recent-orders-table">
+                        <thead>
+                            <tr>
+                                <th>Category Name</th>
+                                <th>Collection Scope</th>
+                                <th>Products</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-categories-tbody">
+                            <tr><td colspan="5" class="dashboard-loading">Loading categories...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="../js/admin-common.js"></script>
+    <script src="../js/admin-products.js"></script>
+</body>
+</html>
