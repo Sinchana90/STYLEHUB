@@ -1,4 +1,4 @@
-const AUTH_API = "https://stylehub-backend-fg8b.onrender.com/api/auth";
+const AUTH_API = "http://localhost:5000/api/auth";
 
 const authGuard = document.getElementById("account-auth-guard");
 const accountLayout = document.getElementById("account-layout");

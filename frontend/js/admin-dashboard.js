@@ -1,5 +1,5 @@
 
-const API_URL = "https://stylehub-backend-fg8b.onrender.com/api/admin/orders";
+const API_URL = "http://localhost:5000/api/admin/orders";
 
 const totalOrdersElement = document.getElementById("stat-total-orders");
 const totalRevenueElement = document.getElementById("stat-total-revenue");
